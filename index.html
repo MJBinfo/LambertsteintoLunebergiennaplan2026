@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Europe Relocation — Travel Plan v5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --purple:   #662E7D;
+  --purple-d: #4a1f5e;
+  --purple-l: #9B6AB8;
+  --purple-xl:#f3eef7;
+  --navy:     #12102a;
+  --white:    #ffffff;
+  --off:      #f7f5fa;
+  --text:     #1a1a2e;
+  --mid:      #6b6b8a;
+  --faint:    #a0a0b8;
+  --rule:     #e0dcea;
+  --green:    #2ea85a;
+  --blue:     #2e6ec8;
+  --red:      #cc3322;
+  --amber:    #c87820;
+  --covered:  #7755aa;
+  --free:     #8a7040;
+}
+html { font-size: 14px; }
+body { background: var(--off); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.5; }
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--navy);
+  padding: 0 52px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+.logo {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--white);
+  display: flex; align-items: center; gap: 10px;
+}
+.logo-pip { width: 8px; height: 8px; background: var(--purple-l); border-radius: 50%; }
+.topbar-r { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing: 0.06em; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--purple-d);
+  padding: 56px 52px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+}
+.hero-left {}
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(24px, 3.2vw, 40px);
+  font-weight: 900; line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.hero h1 em { color: #7de8a0; font-style: normal; }
+.hero-sub { font-size: 12.5px; color: rgba(255,255,255,0.55); line-height: 1.75; max-width: 380px; }
+.hero-right { align-self: end; }
+
+/* ── TIMELINE STRIP ── */
+.timeline-wrap {
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  padding: 18px 20px 16px;
+  position: relative;
+}
+.tl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 10px;
+}
+.tl-track {
+  display: flex;
+  height: 28px;
+  border-radius: 3px;
+  overflow: hidden;
+  gap: 1px;
+}
+.tl-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.85);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0 4px;
+  position: relative;
+}
+/* flex widths proportional to duration */
+.seg-vna   { flex: 2.5; background: rgba(102,46,125,0.85); } /* vienna 2.5 wk */
+.seg-lun1  { flex: 3; background: rgba(46,168,90,0.82); }    /* lüneburg 3 wk */
+.seg-nor   { flex: 1; background: rgba(119,85,170,0.9); }    /* norway */
+.seg-lun2  { flex: 0.5; background: rgba(46,168,90,0.65); }  /* gap back */
+.seg-bar   { flex: 0.5; background: rgba(119,85,170,0.9); }  /* barcelona */
+.seg-gap2  { flex: 1; background: rgba(138,112,64,0.75); }   /* gap2 */
+.seg-nyc   { flex: 2.5; background: rgba(46,110,200,0.8); }  /* nyc */
+.seg-ret   { flex: 1.5; background: rgba(46,168,90,0.9); }   /* return */
+
+.tl-dates {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.tl-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.05em;
+}
+
+.tl-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.tl-key-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 9px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.04em;
+}
+.tl-key-pip {
+  width: 8px; height: 8px; border-radius: 1px; flex-shrink: 0;
+}
+.kp-paid    { background: var(--green); }
+.kp-covered { background: var(--covered); }
+.kp-transit { background: var(--blue); }
+.kp-free    { background: #b09060; }
+
+/* ── CONTENT ── */
+.content { max-width: 960px; margin: 0 auto; padding: 0 52px 80px; }
+
+/* ── PHASE HEADER ── */
+.phase {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: 36px 0 16px;
+  border-bottom: 1px solid var(--purple);
+}
+.ph-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; font-weight: 500;
+  color: var(--purple-l);
+  letter-spacing: 0.15em;
+  flex-shrink: 0;
+}
+.ph-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+.ph-dates {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--faint);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+/* ── CARDS ── */
+.cards { display: grid; gap: 1px; margin-top: 1px; }
+.c3 { grid-template-columns: repeat(3,1fr); }
+.c2 { grid-template-columns: repeat(2,1fr); }
+.c4 { grid-template-columns: repeat(4,1fr); }
+.c1 { grid-template-columns: 1fr; }
+
+.card {
+  background: var(--white);
+  padding: 20px 20px 16px;
+  border-left: 3px solid transparent;
+  position: relative;
+}
+.card.r  { border-left-color: var(--green); }
+.card.a  { border-left-color: var(--blue); }
+.card.av { border-left-color: var(--red); background: #fff9f8; }
+.card.cv { border-left-color: var(--covered); background: #faf8fc; }
+.card.fr { border-left-color: var(--free); }
+.card.n  { border-left-color: var(--rule); }
+
+/* status row: icon + label only (no redundant color badge) */
+.c-status {
+  display: flex; align-items: center; gap: 7px;
+  margin-bottom: 8px;
+}
+.c-icon {
+  font-size: 11px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.c-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--faint);
+}
+.label-r  { color: var(--green); }
+.label-a  { color: var(--blue); }
+.label-av { color: var(--red); }
+.label-cv { color: var(--covered); }
+.label-fr { color: var(--free); }
+
+.c-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 12.5px; font-weight: 700;
+  color: var(--text); line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 3px;
+}
+.c-dates {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--faint);
+  margin-bottom: 10px;
+}
+.c-body {
+  font-size: 11.5px; color: #4a4a6a;
+  line-height: 1.65;
+}
+.c-body strong { color: var(--text); font-weight: 600; }
+
+/* ── COST BAR — the Tufte contribution ── */
+.cost-row {
+  margin-top: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.cost-item {
+  display: grid;
+  grid-template-columns: 80px 1fr 60px;
+  align-items: center;
+  gap: 8px;
+}
+.cost-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px; color: var(--faint);
+  letter-spacing: 0.06em;
+  text-align: right;
+  white-space: nowrap;
+}
+.cost-track {
+  height: 6px;
+  background: var(--rule);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+.cost-fill {
+  height: 100%;
+  border-radius: 1px;
+  transition: width 0.3s;
+}
+.fill-r  { background: var(--green); }
+.fill-a  { background: var(--blue); }
+.fill-av { background: var(--red); }
+.fill-cv { background: var(--covered); }
+.fill-fr { background: var(--free); }
+.fill-n  { background: var(--faint); }
+
+.cost-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px; font-weight: 500;
+  color: var(--mid);
+  white-space: nowrap;
+}
+
+.c-notes {
+  margin-top: 9px;
+  font-size: 10.5px; line-height: 1.6;
+}
+.ng { color: var(--green); font-weight: 500; }
+.nw { color: var(--red);   font-weight: 500; }
+
+/* inset */
+.inset {
+  margin-top: 14px;
+  background: var(--off);
+  border-radius: 3px;
+  padding: 12px 14px;
+}
+.inset-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--purple); margin-bottom: 10px;
+}
+.inset-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ic-title { font-size: 11px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.ic-body  { font-size: 10.5px; color: var(--mid); line-height: 1.55; }
+
+/* ── COST COMPARISON TABLE ── */
+/* Tufte: show the data together for comparison */
+.compare-table {
+  margin-top: 1px;
+  background: var(--white);
+  padding: 20px 20px 18px;
+  border-left: 3px solid var(--rule);
+}
+.ct-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--faint); margin-bottom: 14px;
+}
+.ct-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 72px;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ct-row:last-child { border-bottom: none; }
+.ct-row.ct-head { padding-bottom: 8px; }
+.ct-name {
+  font-size: 11px; color: var(--text); font-weight: 500;
+}
+.ct-name small {
+  display: block;
+  font-size: 9px; color: var(--faint); font-weight: 400;
+  font-family: 'JetBrains Mono', monospace;
+}
+.ct-bar-wrap { height: 8px; background: var(--rule); border-radius: 1px; overflow: hidden; }
+.ct-bar { height: 100%; border-radius: 1px; }
+.ct-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px; font-weight: 500; color: var(--mid);
+  text-align: right;
+}
+.ct-head-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* connector */
+.connector {
+  display: flex; justify-content: center;
+  padding: 5px 0; position: relative;
+}
+.connector::before {
+  content: ''; position: absolute;
+  left: 50%; top: 0; bottom: 0; width: 1px;
+  background: var(--rule); transform: translateX(-50%);
+}
+.conn-arrow {
+  position: relative; z-index: 1;
+  background: var(--off);
+  padding: 1px 8px;
+  font-size: 9px; color: var(--faint);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+/* dark section */
+.dark-band {
+  background: var(--navy);
+  margin: 28px -52px;
+  padding: 28px 52px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.dark-band::before {
+  content: '';
+  position: absolute; right: -20px; top: -20px;
+  width: 100px; height: 100px;
+  background: var(--purple); border-radius: 50%; opacity: 0.2;
+}
+
+.dark-band .phase { border-bottom-color: rgba(255,255,255,0.12); padding-top: 0; }
+.dark-band .ph-num { color: rgba(255,255,255,0.4); }
+.dark-band .ph-title { color: var(--white); }
+.dark-band .ph-dates { color: rgba(255,255,255,0.3); }
+.dark-band .card { background: rgba(255,255,255,0.05); }
+.dark-band .card.r  { background: rgba(46,168,90,0.08); }
+.dark-band .card.cv { background: rgba(119,85,170,0.12); }
+.dark-band .card.fr { background: rgba(138,112,64,0.08); }
+.dark-band .card.a  { background: rgba(46,110,200,0.08); }
+.dark-band .c-title { color: var(--white); }
+.dark-band .c-dates { color: rgba(255,255,255,0.35); }
+.dark-band .c-body  { color: rgba(255,255,255,0.58); }
+.dark-band .c-body strong { color: var(--white); }
+.dark-band .cost-track { background: rgba(255,255,255,0.1); }
+.dark-band .cost-val { color: rgba(255,255,255,0.45); }
+.dark-band .cost-key { color: rgba(255,255,255,0.3); }
+.dark-band .ng { color: #5de090; }
+.dark-band .nw { color: #f07070; }
+.dark-band .inset { background: rgba(255,255,255,0.06); }
+.dark-band .inset-label { color: rgba(255,255,255,0.4); }
+.dark-band .ic-title { color: var(--white); }
+.dark-band .ic-body  { color: rgba(255,255,255,0.5); }
+.dark-band .connector::before { background: rgba(255,255,255,0.1); }
+.dark-band .conn-arrow { background: var(--navy); border-color: rgba(255,255,255,0.12); color: rgba(255,255,255,0.3); }
+.dark-band .compare-table { background: rgba(255,255,255,0.04); border-left-color: rgba(255,255,255,0.1); }
+.dark-band .ct-title { color: rgba(255,255,255,0.3); }
+.dark-band .ct-row { border-bottom-color: rgba(255,255,255,0.07); }
+.dark-band .ct-name { color: rgba(255,255,255,0.75); }
+.dark-band .ct-name small { color: rgba(255,255,255,0.3); }
+.dark-band .ct-bar-wrap { background: rgba(255,255,255,0.08); }
+.dark-band .ct-val { color: rgba(255,255,255,0.45); }
+.dark-band .ct-head-label { color: rgba(255,255,255,0.25); }
+
+/* action box */
+.action-box {
+  background: var(--purple-d);
+  padding: 32px 36px;
+  margin-top: 36px;
+  position: relative; overflow: hidden;
+}
+.action-box::before {
+  content: '';
+  position: absolute; right: -30px; bottom: -30px;
+  width: 130px; height: 130px;
+  background: var(--purple-l); border-radius: 50%; opacity: 0.2;
+}
+.action-box h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 10px; font-weight: 900;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--white); margin-bottom: 20px;
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 12px;
+}
+.action-box h3 span {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px; font-weight: 600;
+  background: var(--green); color: var(--navy);
+  padding: 2px 8px; border-radius: 2px; letter-spacing: 0.06em;
+}
+.action-row {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 0 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: relative; z-index: 1;
+}
+.action-row:last-child { border-bottom: none; }
+.an {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 500; color: #7de8a0;
+}
+.at {
+  font-size: 11.5px; color: rgba(255,255,255,0.65); line-height: 1.65;
+}
+.at strong { color: var(--white); font-weight: 600; }
+
+/* storage note */
+.storage-note {
+  margin-top: 20px;
+  background: var(--white);
+  border-left: 3px solid var(--purple);
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px; align-items: start;
+}
+.sn-icon { font-size: 18px; padding-top: 2px; }
+.sn-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 10px; font-weight: 700;
+  color: var(--text); margin-bottom: 4px;
+}
+.sn-body { font-size: 11px; color: var(--mid); line-height: 1.6; }
+.sn-body strong { color: var(--text); font-weight: 600; }
+
+/* storage cost bar */
+.storage-compare {
+  margin-top: 8px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.sc-row {
+  display: grid;
+  grid-template-columns: 72px 1fr 56px;
+  align-items: center; gap: 8px;
+}
+.sc-label { font-family: 'JetBrains Mono', monospace; font-size: 8px; color: var(--faint); text-align: right; }
+.sc-track { height: 5px; background: var(--rule); border-radius: 1px; overflow: hidden; }
+.sc-fill  { height: 100%; border-radius: 1px; }
+.sc-val   { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--mid); }
+
+/* footer */
+.footer {
+  background: var(--navy); padding: 18px 52px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-l { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.25); letter-spacing: 0.08em; }
+.footer-r { font-size: 9px; color: rgba(255,255,255,0.15); }
+
+/* responsive */
+@media (max-width: 740px) {
+  .hero { grid-template-columns: 1fr; }
+  .c3, .c4 { grid-template-columns: 1fr; }
+  .c2 { grid-template-columns: 1fr; }
+  .content { padding: 0 20px 60px; }
+  .topbar, .hero, .dark-band, .footer { padding-left: 20px; padding-right: 20px; }
+  .dark-band { margin-left: -20px; margin-right: -20px; }
+  .inset-cols { grid-template-columns: 1fr; }
+  .cost-item { grid-template-columns: 60px 1fr 54px; }
+  .ct-row { grid-template-columns: 120px 1fr 60px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="logo"><span class="logo-pip"></span>Relocation Plan</div>
+  <div class="topbar-r">Jul–Nov 2025 · v5</div>
+</nav>
+
+<!-- HERO + TIMELINE -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Travel &amp; Housing · Decision Flowchart</div>
+    <h1>Moving to<br><em>Lüneburg</em><br>via Europe</h1>
+    <p class="hero-sub">Two adults, one infant. Departure July 15. Anchor destination Lüneburg from August 1. Covered work trips in Norway and Barcelona. Every decision point mapped with recommended and alternative paths.</p>
+  </div>
+  <div class="hero-right">
+    <div class="timeline-wrap">
+      <div class="tl-label">Full journey · Jul 15 – Nov 2025</div>
+      <div class="tl-track">
+        <div class="tl-seg seg-vna">Vienna</div>
+        <div class="tl-seg seg-lun1">Lüneburg</div>
+        <div class="tl-seg seg-nor">TMS</div>
+        <div class="tl-seg seg-lun2">LUN</div>
+        <div class="tl-seg seg-bar">BCN</div>
+        <div class="tl-seg seg-gap2">Gap</div>
+        <div class="tl-seg seg-nyc">New York</div>
+        <div class="tl-seg seg-ret">Lüneburg</div>
+      </div>
+      <div class="tl-dates">
+        <span class="tl-date">Jul 15</span>
+        <span class="tl-date">Aug 1</span>
+        <span class="tl-date">Aug 22</span>
+        <span class="tl-date">Sept 1</span>
+        <span class="tl-date">Sept 12</span>
+        <span class="tl-date">Sept 29</span>
+      </div>
+      <div class="tl-key">
+        <div class="tl-key-item"><div class="tl-key-pip kp-paid"></div>Your cost</div>
+        <div class="tl-key-item"><div class="tl-key-pip kp-covered"></div>Covered / work</div>
+        <div class="tl-key-item"><div class="tl-key-pip kp-transit"></div>US leg</div>
+        <div class="tl-key-item"><div class="tl-key-pip kp-free"></div>Free / family</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- 01 ENTRY -->
+  <div class="phase">
+    <span class="ph-num">01</span>
+    <span class="ph-title">Fly to Europe</span>
+    <span class="ph-dates">Jul 15</span>
+  </div>
+  <div class="cards c1">
+    <div class="card n">
+      <div class="c-status"><span class="c-icon">✈</span><span class="c-label">Departure · Entry city TBD</span></div>
+      <div class="c-title">Leave the United States</div>
+      <div class="c-dates">July 15, 2025 · All parties</div>
+      <div class="c-body">Entry city flexible. Vienna natural given <strong>Austrian RWR permits</strong> and storage unit. Hamburg puts you in Germany from day one — may matter for ToR customs relief. Decide after City Post Express consultation.</div>
+    </div>
+  </div>
+
+  <div class="connector"><span class="conn-arrow">↓</span></div>
+
+  <!-- 02 PHASE 1 DECISION -->
+  <div class="phase">
+    <span class="ph-num">02</span>
+    <span class="ph-title">Phase 1 — Where before Lüneburg?</span>
+    <span class="ph-dates">Jul 15 – Aug 1 · 2.5 wks</span>
+  </div>
+
+  <!-- Cost comparison — all three options side by side, Tufte-style -->
+  <div class="compare-table">
+    <div class="ct-title">Phase 1 cost comparison — all options · max scale €3,000</div>
+    <div class="ct-row ct-head">
+      <div class="ct-head-label">Option</div>
+      <div class="ct-head-label">Estimated cost (proportional)</div>
+      <div class="ct-head-label" style="text-align:right;">Total</div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-name">A · Vienna → Hamburg<small>Recommended · 6 nts @€180 + 12 nts @€130</small></div>
+      <div class="ct-bar-wrap"><div class="ct-bar" style="width:88%; background:var(--green);"></div></div>
+      <div class="ct-val">€2,640</div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-name">B · Vienna 2.5 wks<small>Also viable · 17 nts @€130</small></div>
+      <div class="ct-bar-wrap"><div class="ct-bar" style="width:74%; background:var(--blue);"></div></div>
+      <div class="ct-val">€2,210</div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-name">C · Vienna through Aug 22<small>Avoid — defers housing risk · €2,000/mo × 1.5</small></div>
+      <div class="ct-bar-wrap"><div class="ct-bar" style="width:100%; background:var(--red);"></div></div>
+      <div class="ct-val">€3,000</div>
+    </div>
+  </div>
+
+  <div class="cards c3" style="margin-top:1px;">
+    <div class="card r">
+      <div class="c-status"><span class="c-icon">★</span><span class="c-label label-r">Recommended · A</span></div>
+      <div class="c-title">Vienna sprint → Hamburg</div>
+      <div class="c-dates">Jul 15–20 Vienna · Jul 20–Aug 1 Hamburg</div>
+      <div class="c-body">5–7 days in Vienna for all mandatory logistics: police reactivation, residence papers, colleagues. Hamburg as 12-day bridge — 45 min from Lüneburg, <strong>housing search starts in person.</strong></div>
+      <div class="cost-row">
+        <div class="cost-item">
+          <div class="cost-key">Vienna 6 nts</div>
+          <div class="cost-track"><div class="cost-fill fill-r" style="width:41%;"></div></div>
+          <div class="cost-val">€1,080</div>
+        </div>
+        <div class="cost-item">
+          <div class="cost-key">Hamburg 12 nts</div>
+          <div class="cost-track"><div class="cost-fill fill-r" style="width:59%;"></div></div>
+          <div class="cost-val">€1,560</div>
+        </div>
+      </div>
+      <div class="c-notes">
+        <div class="ng">✓ German entry — customs advantage TBC</div>
+        <div class="ng">✓ Lüneburg search begins 2 wks early</div>
+      </div>
+    </div>
+
+    <div class="card a">
+      <div class="c-status"><span class="c-icon">◎</span><span class="c-label label-a">Also viable · B</span></div>
+      <div class="c-title">Vienna full 2.5 weeks</div>
+      <div class="c-dates">Jul 15 – Aug 1 · Vienna</div>
+      <div class="c-body">Single location, no extra moves with an infant. Logistics done without time pressure. Monthly-adjacent Airbnb rate. Lüneburg search starts Aug 1 — still 3+ weeks before Norway.</div>
+      <div class="cost-row">
+        <div class="cost-item">
+          <div class="cost-key">Vienna 17 nts</div>
+          <div class="cost-track"><div class="cost-fill fill-a" style="width:74%;"></div></div>
+          <div class="cost-val">€2,210</div>
+        </div>
+      </div>
+      <div class="c-notes">
+        <div class="nw">⚠ Austrian entry — confirm ToR impact</div>
+        <div class="nw">⚠ Housing search starts later</div>
+      </div>
+    </div>
+
+    <div class="card av">
+      <div class="c-status"><span class="c-icon">✗</span><span class="c-label label-av">Avoid · C</span></div>
+      <div class="c-title">Vienna full anchor to Aug 22</div>
+      <div class="c-dates">Jul 15 – Aug 22 · Vienna · 5 wks</div>
+      <div class="c-body">Operationally simplest. Strategically weakest: arrives in Lüneburg in late September with no housing lead, infant in tow, in a <strong>competitive German rental market.</strong></div>
+      <div class="cost-row">
+        <div class="cost-item">
+          <div class="cost-key">€2,000/mo × 1.5</div>
+          <div class="cost-track"><div class="cost-fill fill-av" style="width:100%;"></div></div>
+          <div class="cost-val">€3,000</div>
+        </div>
+      </div>
+      <div class="c-notes">
+        <div class="nw">✗ No Lüneburg search all summer</div>
+        <div class="nw">✗ October arrival blind into tight market</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"><span class="conn-arrow">↓</span></div>
+
+  <!-- 03 LÜNEBURG -->
+  <div class="phase">
+    <span class="ph-num">03</span>
+    <span class="ph-title">Lüneburg Anchor</span>
+    <span class="ph-dates">Aug 1 – Sept 1 · monthly booking</span>
+  </div>
+  <div class="cards c1">
+    <div class="card r">
+      <div class="c-status"><span class="c-icon">★</span><span class="c-label label-r">Main anchor · book full month — short-term premium is ~€1,000 extra</span></div>
+      <div class="c-title">Lüneburg, Germany</div>
+      <div class="c-dates">August 1 – September 1, 2025</div>
+      <div class="c-body"><strong>Use this period actively for permanent housing search</strong> — Immobilienscout24, WG-Gesucht, local Makler. Family base during Norway and Barcelona. ~8 nights "wasted" during Norway if family stays — still cheaper than any alternative. Book the full month regardless.</div>
+      <div class="cost-row">
+        <div class="cost-item">
+          <div class="cost-key">Monthly rate</div>
+          <div class="cost-track"><div class="cost-fill fill-r" style="width:65%;"></div></div>
+          <div class="cost-val">€2,300 flat</div>
+        </div>
+        <div class="cost-item">
+          <div class="cost-key">Short-term alt.</div>
+          <div class="cost-track"><div class="cost-fill fill-av" style="width:100%;"></div></div>
+          <div class="cost-val">~€3,300</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<!-- DARK BAND: covered legs -->
+<div class="dark-band">
+  <div class="content" style="padding-left:0;padding-right:0;padding-bottom:0;">
+
+    <!-- 04 NORWAY -->
+    <div class="phase">
+      <span class="ph-num">04</span>
+      <span class="ph-title">Tromsø, Norway</span>
+      <span class="ph-dates">Aug 22–29 · work trip</span>
+    </div>
+    <div class="cards c1">
+      <div class="card cv">
+        <div class="c-status"><span class="c-icon">✈</span><span class="c-label label-cv">Work trip · flights + accommodation covered for one party</span></div>
+        <div class="c-title">Tromsø, Norway</div>
+        <div class="c-dates">August 22–29, 2025</div>
+        <div class="c-body">Covered for traveling party. Lüneburg rental continues running.</div>
+        <div class="inset">
+          <div class="inset-label">Family decision — incremental cost comparison</div>
+          <div class="inset-cols">
+            <div>
+              <div class="ic-title">★ Stay in Lüneburg</div>
+              <div class="ic-body">No incremental cost — rental already running. Recommended unless work accommodation is a full apartment.</div>
+              <div class="cost-row" style="margin-top:8px;">
+                <div class="cost-item">
+                  <div class="cost-key">Extra cost</div>
+                  <div class="cost-track"><div class="cost-fill fill-r" style="width:2%;"></div></div>
+                  <div class="cost-val">€0</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="ic-title">Join in Tromsø</div>
+              <div class="ic-body">Only if work accommodation is a full apartment. Confirm before booking additional flights.</div>
+              <div class="cost-row" style="margin-top:8px;">
+                <div class="cost-item">
+                  <div class="cost-key">Flights etc.</div>
+                  <div class="cost-track"><div class="cost-fill fill-a" style="width:60%;"></div></div>
+                  <div class="cost-val">~€400–700</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"><span class="conn-arrow">↓</span></div>
+
+    <!-- 05 GAP 1 -->
+    <div class="phase">
+      <span class="ph-num">05</span>
+      <span class="ph-title">Gap 1 — After Norway</span>
+      <span class="ph-dates">Aug 29 – Sept 1 · 3 nights</span>
+    </div>
+    <div class="cards c3">
+      <div class="card r">
+        <div class="c-status"><span class="c-icon">★</span><span class="c-label label-r">Recommended</span></div>
+        <div class="c-title">Return to Lüneburg</div>
+        <div class="c-body">Rental running. Zero extra cost.</div>
+        <div class="cost-row">
+          <div class="cost-item">
+            <div class="cost-key">Extra cost</div>
+            <div class="cost-track"><div class="cost-fill fill-r" style="width:2%;"></div></div>
+            <div class="cost-val">€0</div>
+          </div>
+        </div>
+      </div>
+      <div class="card a">
+        <div class="c-status"><span class="c-icon">◎</span><span class="c-label label-a">Alternative</span></div>
+        <div class="c-title">Go early to Barcelona</div>
+        <div class="c-body">3 extra nights before covered dates. Peak season.</div>
+        <div class="cost-row">
+          <div class="cost-item">
+            <div class="cost-key">3 nights</div>
+            <div class="cost-track"><div class="cost-fill fill-a" style="width:43%;"></div></div>
+            <div class="cost-val">€540</div>
+          </div>
+        </div>
+      </div>
+      <div class="card a">
+        <div class="c-status"><span class="c-icon">◎</span><span class="c-label label-a">Alternative</span></div>
+        <div class="c-title">Extend Norway stay</div>
+        <div class="c-body">Only if covered accommodation permits at no extra cost.</div>
+        <div class="cost-row">
+          <div class="cost-item">
+            <div class="cost-key">If permitted</div>
+            <div class="cost-track"><div class="cost-fill fill-r" style="width:2%;"></div></div>
+            <div class="cost-val">€0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"><span class="conn-arrow">↓</span></div>
+
+    <!-- 06 BARCELONA -->
+    <div class="phase">
+      <span class="ph-num">06</span>
+      <span class="ph-title">Barcelona, Spain</span>
+      <span class="ph-dates">Sept 1–5 · work trip</span>
+    </div>
+    <div class="cards c1">
+      <div class="card cv">
+        <div class="c-status"><span class="c-icon">✈</span><span class="c-label label-cv">Work trip · flights + accommodation covered for one party</span></div>
+        <div class="c-title">Barcelona, Spain</div>
+        <div class="c-dates">September 1–5, 2025</div>
+        <div class="c-body">Same family logic as Norway. <strong>Stay in Lüneburg</strong> (rental already paid, recommended) or join if work accommodation is a full apartment. Lüneburg rental runs through Sept 1 minimum.</div>
+      </div>
+    </div>
+
+    <div class="connector"><span class="conn-arrow">↓</span></div>
+
+    <!-- 07 GAP 2 -->
+    <div class="phase">
+      <span class="ph-num">07</span>
+      <span class="ph-title">Gap 2 — After Barcelona</span>
+      <span class="ph-dates">Sept 5–12 · 7 nights</span>
+    </div>
+
+    <!-- compare all gap 2 options -->
+    <div class="compare-table">
+      <div class="ct-title">Gap 2 cost comparison · max scale €1,260</div>
+      <div class="ct-row ct-head">
+        <div class="ct-head-label">Option</div>
+        <div class="ct-head-label">7-night cost (proportional)</div>
+        <div class="ct-head-label" style="text-align:right;">Total</div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-name">Portugal / France<small>Stay with family</small></div>
+        <div class="ct-bar-wrap"><div class="ct-bar" style="width:2%; background:#b09060;"></div></div>
+        <div class="ct-val">€0</div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-name">Return to Lüneburg<small>If rental still running</small></div>
+        <div class="ct-bar-wrap"><div class="ct-bar" style="width:2%; background:var(--green);"></div></div>
+        <div class="ct-val">€0</div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-name">Return to Vienna<small>7 nts @€180</small></div>
+        <div class="ct-bar-wrap"><div class="ct-bar" style="width:100%; background:var(--blue);"></div></div>
+        <div class="ct-val">€1,260</div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-name">Extend Barcelona<small>7 nts @€180 · peak season</small></div>
+        <div class="ct-bar-wrap"><div class="ct-bar" style="width:100%; background:var(--red);"></div></div>
+        <div class="ct-val">€1,260</div>
+      </div>
+    </div>
+
+    <div class="cards c4" style="margin-top:1px;">
+      <div class="card fr">
+        <div class="c-status"><span class="c-icon">★</span><span class="c-label label-fr">Best value</span></div>
+        <div class="c-title">Portugal or France</div>
+        <div class="c-body">Stay with family. Free. End Lüneburg rental Sept 1, re-book on return from NYC.</div>
+        <div class="cost-row">
+          <div class="cost-item">
+            <div class="cost-key">7 nights</div>
+            <div class="cost-track"><div class="cost-fill fill-r" style="width:2%;"></div></div>
+            <div class="cost-val">€0</div>
+          </div>
+        </div>
+      </div>
+      <div class="card r">
+        <div class="c-status"><span class="c-icon">★</span><span class="c-label label-r">Recommended</span></div>
+        <div class="c-title">Return to Lüneburg</div>
+        <div class="c-body">End rental here, store bags, fly to NYC. Re-book on return.</div>
+        <div class="cost-row">
+          <div class="cost-item">
+            <div class="cost-key">Extra cost</div>
+            <div class="cost-track"><div class="cost-fill fill-r" style="width:2%;"></div></div>
+            <div class="cost-val">€0</div>
+          </div>
+        </div>
+      </div>
+      <div class="card a">
+        <div class="c-status"><span class="c-icon">◎</span><span class="c-label label-a">Alternative</span></div>
+        <div class="c-title">Return to Vienna</div>
+        <div class="c-body">Only if outstanding logistics remain. Short stay, no kitchen.</div>
+        <div class="cost-row">
+          <div class="cost-item">
+            <div class="cost-key">7 nights</div>
+            <div class="cost-track"><div class="cost-fill fill-a" style="width:100%;"></div></div>
+            <div class="cost-val">€1,260</div>
+          </div>
+        </div>
+      </div>
+      <div class="card av">
+        <div class="c-status"><span class="c-icon">✗</span><span class="c-label label-av">Avoid</span></div>
+        <div class="c-title">Extend Barcelona</div>
+        <div class="c-body">7 extra nights at peak season rates.</div>
+        <div class="cost-row">
+          <div class="cost-item">
+            <div class="cost-key">7 nights</div>
+            <div class="cost-track"><div class="cost-fill fill-av" style="width:100%;"></div></div>
+            <div class="cost-val">€1,260</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /dark-band -->
+
+<div class="content">
+
+  <div class="connector"><span class="conn-arrow">↓</span></div>
+
+  <!-- 08 NYC -->
+  <div class="phase">
+    <span class="ph-num">08</span>
+    <span class="ph-title">New York City</span>
+    <span class="ph-dates">Sept 12–29 · all parties</span>
+  </div>
+  <div class="cards c1">
+    <div class="card cv">
+      <div class="c-status"><span class="c-icon">✈</span><span class="c-label label-cv">Fixed · airfare covered · all parties</span></div>
+      <div class="c-title">New York City, USA</div>
+      <div class="c-dates">September 12–29, 2025</div>
+      <div class="c-body">Work and personal. Airfare covered externally. Accommodation TBD. <strong>Check Lüneburg re-booking availability before departing</strong> so you can confirm on return.</div>
+      <div class="cost-row">
+        <div class="cost-item">
+          <div class="cost-key">Airfare</div>
+          <div class="cost-track"><div class="cost-fill fill-cv" style="width:100%;"></div></div>
+          <div class="cost-val">Covered</div>
+        </div>
+        <div class="cost-item">
+          <div class="cost-key">Accommodation</div>
+          <div class="cost-track"><div class="cost-fill fill-a" style="width:40%;"></div></div>
+          <div class="cost-val">TBD</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"><span class="conn-arrow">↓</span></div>
+
+  <!-- 09 RETURN -->
+  <div class="phase">
+    <span class="ph-num">09</span>
+    <span class="ph-title">Return — Permanent Base</span>
+    <span class="ph-dates">Late Sept onward</span>
+  </div>
+  <div class="cards c1">
+    <div class="card r">
+      <div class="c-status"><span class="c-icon">★</span><span class="c-label label-r">Destination</span></div>
+      <div class="c-title">Lüneburg, Germany</div>
+      <div class="c-dates">Late September 2025 onward</div>
+      <div class="c-body">Re-book short-term rental or move into permanent housing if August search produced a lead. Retrieve Vienna storage in one trip. <strong>Do not renew Vienna storage annually</strong> — pay monthly until emptied.</div>
+      <div class="cost-row">
+        <div class="cost-item">
+          <div class="cost-key">Short-term rent</div>
+          <div class="cost-track"><div class="cost-fill fill-r" style="width:65%;"></div></div>
+          <div class="cost-val">~€2,300/mo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORAGE -->
+  <div class="storage-note">
+    <div class="sn-icon">📦</div>
+    <div>
+      <div class="sn-title">Vienna Storage — Do Not Renew Annually</div>
+      <div class="sn-body">Paid through August. Pay <strong>monthly from September</strong> until emptied Oct/Nov.</div>
+      <div class="storage-compare">
+        <div class="sc-row">
+          <div class="sc-label">Monthly ×3</div>
+          <div class="sc-track"><div class="sc-fill" style="width:33%; background:var(--green);"></div></div>
+          <div class="sc-val">~€345</div>
+        </div>
+        <div class="sc-row">
+          <div class="sc-label">Annual</div>
+          <div class="sc-track"><div class="sc-fill" style="width:100%; background:var(--red);"></div></div>
+          <div class="sc-val">€1,030</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTION BOX -->
+  <div class="action-box">
+    <h3>Do This Week <span>Priority actions</span></h3>
+    <div class="action-row">
+      <div class="an">01</div>
+      <div class="at"><strong>Contact City Post Express re: ToR eligibility.</strong> This is the one open variable that affects Phase 1 — whether Option A (Vienna → Hamburg) or Option B (Vienna only) is correct on customs grounds.</div>
+    </div>
+    <div class="action-row">
+      <div class="an">02</div>
+      <div class="at"><strong>Book the Lüneburg Airbnb for Aug 1–Sept 1 at €2,300/month</strong> before it goes. Family-suitable furnished apartments at that price in peak summer won't last.</div>
+    </div>
+    <div class="action-row">
+      <div class="an">03</div>
+      <div class="at"><strong>Price Hamburg Airbnbs for Jul 20–Aug 1</strong> (12 nights, kitchen required) and Vienna short stays for Jul 15–20 (5–7 nights, kitchen not required).</div>
+    </div>
+    <div class="action-row">
+      <div class="an">04</div>
+      <div class="at"><strong>Confirm with Norway and Barcelona work contacts</strong> whether accommodation can absorb partner + infant. Resolves Gap 1 and 2 family decisions at zero cost.</div>
+    </div>
+    <div class="action-row">
+      <div class="an">05</div>
+      <div class="at"><strong>Register on Immobilienscout24 and WG-Gesucht now.</strong> Arrive in Lüneburg Aug 1 with saved searches and market context.</div>
+    </div>
+    <div class="action-row">
+      <div class="an">06</div>
+      <div class="at"><strong>Do not renew Vienna storage annually.</strong> €345 total at monthly rate vs. €1,030 annual. Empty it in October.</div>
+    </div>
+    <div class="action-row">
+      <div class="an">07</div>
+      <div class="at"><strong>Ask your Austrian tax lawyer for a referral</strong> to a Steuerberater specializing in grenzüberschreitende Arbeitsverhältnisse (AT–DE cross-border employment) for your remote work situation.</div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<div class="footer">
+  <div class="footer-l">Europe Relocation Plan · Jul–Nov 2025 · Version 5 · Updated cost figures</div>
+  <div class="footer-r">Generated May 2026</div>
+</div>
+
+</body>
+</html>
